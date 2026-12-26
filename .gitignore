@@ -79,3 +79,6 @@ backend/node_modules/
 
 # OS files
 Thumbs.db
+
+*storybook.log
+storybook-static

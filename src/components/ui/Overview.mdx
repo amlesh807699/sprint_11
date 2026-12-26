@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Design System/Overview" />
+
+# Cine-Stream UI Component Library
+
+An enterprise-grade, isolated React component library built inside the existing **Cine-Stream** application using **React 19**, **Vite 8**, **Storybook 10**, and **Plain CSS custom properties**—with zero extra styling frameworks introduced.
+
+## Architecture Principles
+
+- **Design-Token Parity:** All components consume Cine-Stream's existing `:root` (dark) and `:root[data-theme="light"]` CSS custom properties in `src/index.css`, extended with additive `--ui-*` tokens in `src/components/ui/ui.css`.
+- **Non-Invasive Integration:** Existing pages (`Home`, `Favorites`), Redux store slices, and routing remain completely untouched.
+- **Accessible by Default:** Semantic HTML elements, explicit label associations, `aria-invalid`, `aria-describedby`, `aria-busy`, `role="alert"`, keyboard focus-visible rings, and WCAG-conscious contrast in both Light and Dark themes.
+- **Zero-Interference Theme Toggle:** Use the **Theme** toggle in the Storybook toolbar above to switch between **Dark (Default)** and **Light**. Storybook updates `data-theme` on `<html>` without reading or modifying `localStorage`.
+
+## Available Components
+
+| Component | Import | Key Capabilities |
+| :--- | :--- | :--- |
+| **Button** | `src/components/ui/Button.jsx` | `primary`, `secondary`, `outline`, `danger` variants; `sm`/`md`/`lg` sizes; loading spinner; disabled state; optional icons; keyboard accessible |
+| **Input** | `src/components/ui/Input.jsx` | Label, required indicator, helper text, error alert, disabled & focus states, password show/hide toggle, size scale |
+| **ProductCard** | `src/components/ui/ProductCard.jsx` | Media fallback, discount badge, rating pill, price & strikethrough original price, out-of-stock overlay, Add to Cart action |
+
+## Usage
+
+```jsx
+import { Button, Input, ProductCard } from "./components/ui";
+
+export function Example() {
+  return (
+    <>
+      <Input label="Email" type="email" placeholder="you@cinestream.dev" required />
+      <Button variant="primary" size="md" onClick={() => console.log("Clicked")}>
+        Continue
+      </Button>
+      <ProductCard
+        name="Cine-Stream 4K Soundbar"
+        price={199.99}
+        originalPrice={249.99}
+        rating={4.8}
+        inStock
+        onAddToCart={(product) => console.log("Added:", product)}
+      />
+    </>
+  );
+}
+```

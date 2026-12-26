@@ -15,6 +15,7 @@ export default {
     "!src/main.jsx",
     "!src/test/**",
     "!src/**/*.test.{js,jsx}",
+    "!src/**/*.stories.{js,jsx}",
   ],
   coverageDirectory: "coverage",
   coverageReporters: ["text", "lcov", "html"],

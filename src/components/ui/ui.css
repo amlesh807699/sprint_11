@@ -1,0 +1,627 @@
+/* ==========================================================================
+   Cine-Stream Enterprise UI Component Library (Design System)
+   Scoped additive tokens built directly on top of src/index.css tokens.
+   Dark theme is the default (:root); Light theme activates on [data-theme="light"].
+   ========================================================================== */
+
+:root {
+  --ui-font-sans: 'DM Sans', sans-serif;
+  --ui-font-display: 'Outfit', sans-serif;
+
+  /* Radii & Spacing */
+  --ui-radius-sm: 6px;
+  --ui-radius-md: 10px;
+  --ui-radius-lg: 14px;
+  --ui-radius-pill: 999px;
+
+  /* Focus & Elevation */
+  --ui-focus-ring: 0 0 0 3px rgba(229, 9, 20, 0.35);
+  --ui-focus-ring-danger: 0 0 0 3px rgba(239, 68, 68, 0.4);
+  --ui-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --ui-shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.5);
+
+  /* Button tokens (Dark) */
+  --ui-btn-primary-bg: var(--accent, #e50914);
+  --ui-btn-primary-hover: #c50711;
+  --ui-btn-primary-active: #a8060e;
+  --ui-btn-primary-text: #ffffff;
+
+  --ui-btn-secondary-bg: #262633;
+  --ui-btn-secondary-hover: #323244;
+  --ui-btn-secondary-active: #3c3c52;
+  --ui-btn-secondary-border: #3b3b4e;
+  --ui-btn-secondary-text: #f5f5f7;
+
+  --ui-btn-outline-border: #4d4d63;
+  --ui-btn-outline-hover-bg: rgba(255, 255, 255, 0.08);
+  --ui-btn-outline-text: var(--text-primary, #f5f5f7);
+
+  --ui-btn-danger-bg: #b91c1c;
+  --ui-btn-danger-hover: #991b1b;
+  --ui-btn-danger-active: #7f1d1d;
+  --ui-btn-danger-text: #ffffff;
+
+  /* Input tokens (Dark) */
+  --ui-input-bg: var(--bg-control, #1b1b24);
+  --ui-input-border: var(--border-control, #343440);
+  --ui-input-border-hover: #525266;
+  --ui-input-placeholder: #8e8ea0;
+  --ui-input-disabled-bg: #14141b;
+  --ui-input-error-border: #f87171;
+  --ui-input-error-ring: 0 0 0 3px rgba(248, 113, 113, 0.25);
+
+  /* Card & Badge tokens (Dark) */
+  --ui-badge-discount-bg: var(--accent, #e50914);
+  --ui-badge-discount-text: #ffffff;
+  --ui-badge-stock-bg: rgba(15, 15, 22, 0.88);
+  --ui-badge-stock-text: #fca5a5;
+  --ui-badge-stock-border: rgba(248, 113, 113, 0.4);
+  --ui-rating-bg: rgba(11, 11, 16, 0.84);
+  --ui-rating-text: #ffd166;
+  --ui-overlay-oos: rgba(11, 11, 16, 0.58);
+}
+
+:root[data-theme="light"] {
+  --ui-focus-ring: 0 0 0 3px rgba(217, 8, 19, 0.24);
+  --ui-focus-ring-danger: 0 0 0 3px rgba(185, 28, 28, 0.24);
+  --ui-shadow-card: 0 8px 24px rgba(20, 20, 29, 0.08);
+  --ui-shadow-card-hover: 0 14px 32px rgba(20, 20, 29, 0.14);
+
+  /* Button tokens (Light) */
+  --ui-btn-primary-bg: var(--accent, #d90813);
+  --ui-btn-primary-hover: #b80610;
+  --ui-btn-primary-active: #99050d;
+  --ui-btn-primary-text: #ffffff;
+
+  --ui-btn-secondary-bg: #e7eaf3;
+  --ui-btn-secondary-hover: #d8dceb;
+  --ui-btn-secondary-active: #c8cee2;
+  --ui-btn-secondary-border: #c9cde0;
+  --ui-btn-secondary-text: #14141d;
+
+  --ui-btn-outline-border: #8b8fa6;
+  --ui-btn-outline-hover-bg: rgba(20, 20, 29, 0.06);
+  --ui-btn-outline-text: var(--text-primary, #14141d);
+
+  --ui-btn-danger-bg: #b91c1c;
+  --ui-btn-danger-hover: #991b1b;
+  --ui-btn-danger-active: #7f1d1d;
+  --ui-btn-danger-text: #ffffff;
+
+  /* Input tokens (Light) */
+  --ui-input-bg: #ffffff;
+  --ui-input-border: #b9bed4;
+  --ui-input-border-hover: #7f85a0;
+  --ui-input-placeholder: #6b6e82;
+  --ui-input-disabled-bg: #eef0f6;
+  --ui-input-error-border: #c61e2e;
+  --ui-input-error-ring: 0 0 0 3px rgba(198, 30, 46, 0.16);
+
+  /* Card & Badge tokens (Light) */
+  --ui-badge-discount-bg: var(--accent, #d90813);
+  --ui-badge-discount-text: #ffffff;
+  --ui-badge-stock-bg: #ffffff;
+  --ui-badge-stock-text: #9e1c28;
+  --ui-badge-stock-border: #e7b5ba;
+  --ui-rating-bg: rgba(20, 20, 29, 0.84);
+  --ui-rating-text: #ffd166;
+  --ui-overlay-oos: rgba(245, 246, 250, 0.56);
+}
+
+/* Visually hidden helper for screen readers */
+.ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Button Component
+   ========================================================================== */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--ui-font-sans);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: var(--ui-radius-md);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease,
+    opacity 0.18s ease;
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ui-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Sizes */
+.ui-btn--sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: var(--ui-radius-sm);
+}
+
+.ui-btn--md {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.ui-btn--lg {
+  height: 50px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Variants */
+.ui-btn--primary {
+  background-color: var(--ui-btn-primary-bg);
+  color: var(--ui-btn-primary-text);
+}
+
+.ui-btn--primary:hover:not(:disabled) {
+  background-color: var(--ui-btn-primary-hover);
+}
+
+.ui-btn--primary:active:not(:disabled) {
+  background-color: var(--ui-btn-primary-active);
+}
+
+.ui-btn--secondary {
+  background-color: var(--ui-btn-secondary-bg);
+  color: var(--ui-btn-secondary-text);
+  border-color: var(--ui-btn-secondary-border);
+}
+
+.ui-btn--secondary:hover:not(:disabled) {
+  background-color: var(--ui-btn-secondary-hover);
+}
+
+.ui-btn--secondary:active:not(:disabled) {
+  background-color: var(--ui-btn-secondary-active);
+}
+
+.ui-btn--outline {
+  background-color: transparent;
+  color: var(--ui-btn-outline-text);
+  border-color: var(--ui-btn-outline-border);
+}
+
+.ui-btn--outline:hover:not(:disabled) {
+  background-color: var(--ui-btn-outline-hover-bg);
+  border-color: var(--text-primary);
+}
+
+.ui-btn--danger {
+  background-color: var(--ui-btn-danger-bg);
+  color: var(--ui-btn-danger-text);
+}
+
+.ui-btn--danger:hover:not(:disabled) {
+  background-color: var(--ui-btn-danger-hover);
+}
+
+.ui-btn--danger:active:not(:disabled) {
+  background-color: var(--ui-btn-danger-active);
+}
+
+.ui-btn--danger:focus-visible {
+  box-shadow: var(--ui-focus-ring-danger);
+}
+
+.ui-btn--full-width {
+  width: 100%;
+}
+
+.ui-btn--loading {
+  cursor: wait;
+}
+
+.ui-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ui-btn__spinner {
+  animation: ui-spin 0.85s linear infinite;
+}
+
+/* ==========================================================================
+   Input Component
+   ========================================================================== */
+
+.ui-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 220px;
+  font-family: var(--ui-font-sans);
+}
+
+.ui-input-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.ui-input-required {
+  color: var(--accent-soft);
+  font-weight: 700;
+}
+
+.ui-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ui-input-bg);
+  border: 1px solid var(--ui-input-border);
+  border-radius: var(--ui-radius-md);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.ui-input-wrapper:hover:not(.ui-input-wrapper--disabled):not(.ui-input-wrapper--error) {
+  border-color: var(--ui-input-border-hover);
+}
+
+.ui-input-wrapper:focus-within:not(.ui-input-wrapper--disabled) {
+  border-color: var(--accent);
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-input-wrapper--error {
+  border-color: var(--ui-input-error-border);
+}
+
+.ui-input-wrapper--error:focus-within:not(.ui-input-wrapper--disabled) {
+  border-color: var(--ui-input-error-border);
+  box-shadow: var(--ui-input-error-ring);
+}
+
+.ui-input-wrapper--disabled {
+  background-color: var(--ui-input-disabled-bg);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ui-input-wrapper--sm {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--ui-radius-sm);
+}
+
+.ui-input-wrapper--md {
+  height: 44px;
+  padding: 0 14px;
+}
+
+.ui-input-wrapper--lg {
+  height: 52px;
+  padding: 0 16px;
+}
+
+.ui-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ui-input-wrapper--sm .ui-input {
+  font-size: 13px;
+}
+
+.ui-input-wrapper--lg .ui-input {
+  font-size: 15px;
+}
+
+.ui-input::placeholder {
+  color: var(--ui-input-placeholder);
+}
+
+.ui-input:disabled {
+  cursor: not-allowed;
+}
+
+.ui-input-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ui-input-toggle:hover:not(:disabled) {
+  color: var(--text-strong);
+  background-color: var(--ui-btn-outline-hover-bg);
+}
+
+.ui-input-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-input-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ui-input-helper {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.ui-input-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--error-inline);
+  line-height: 1.4;
+}
+
+.ui-input-error svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ProductCard Component
+   ========================================================================== */
+
+.ui-product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--ui-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--ui-shadow-card);
+  font-family: var(--ui-font-sans);
+  color: var(--text-primary);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ui-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ui-shadow-card-hover);
+  border-color: var(--border-control);
+}
+
+.ui-product-card--out-of-stock:hover {
+  transform: none;
+}
+
+.ui-product-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-poster);
+}
+
+.ui-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.ui-product-card:hover:not(.ui-product-card--out-of-stock) .ui-product-image {
+  transform: scale(1.04);
+}
+
+.ui-product-card--out-of-stock .ui-product-image {
+  filter: grayscale(65%);
+}
+
+.ui-product-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-poster-placeholder);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ui-product-oos-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ui-overlay-oos);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ui-product-badge-discount {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: var(--ui-radius-pill);
+  background-color: var(--ui-badge-discount-bg);
+  color: var(--ui-badge-discount-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.ui-product-badge-stock {
+  padding: 7px 14px;
+  border-radius: var(--ui-radius-pill);
+  background-color: var(--ui-badge-stock-bg);
+  color: var(--ui-badge-stock-text);
+  border: 1px solid var(--ui-badge-stock-border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ui-product-rating {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: var(--ui-radius-sm);
+  background-color: var(--ui-rating-bg);
+  color: var(--ui-rating-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ui-product-review-count {
+  color: #e4e4ec;
+  font-weight: 500;
+}
+
+.ui-product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 18px;
+}
+
+.ui-product-title {
+  margin: 0;
+  font-family: var(--ui-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-strong);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ui-product-description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ui-product-pricing {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.ui-product-price {
+  font-family: var(--ui-font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+
+.ui-product-original-price {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.ui-product-footer {
+  margin-top: 6px;
+}
+
+@media (max-width: 420px) {
+  .ui-product-card {
+    max-width: 100%;
+  }
+
+  .ui-product-body {
+    padding: 14px;
+  }
+
+  .ui-product-title {
+    font-size: 16px;
+  }
+
+  .ui-product-price {
+    font-size: 20px;
+  }
+}
